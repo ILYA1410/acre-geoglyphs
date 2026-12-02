@@ -2,17 +2,47 @@
 
 **English** · [Русский](README.ru.md) · [Português (Brasil)](README.pt-BR.md)
 
-[**Project website and satellite atlas**](https://acre.foxrend.com/)
+[**Project website**](https://acre.foxrend.com/) · [**Open the interactive satellite atlas**](https://acre.foxrend.com/map/)
 
-A desktop tool for tracing possible earthwork outlines in satellite images. It was developed around an example from Acre, Brazil, where precolonial Indigenous communities built geometric enclosures with ditches and earthen banks. Some enclosures are linked by roads. [UNESCO Tentative List](https://whc.unesco.org/en/tentativelists/5999/) · [Watling et al., PNAS (2017)](https://pmc.ncbi.nlm.nih.gov/articles/PMC5338430/)
+**Geoglyph Tracer** is a desktop editor for exploring faint earthwork traces in satellite images. It proposes outlines that you can correct by hand and export as a binary mask. The bundled Acre scene lets you try the entire workflow locally.
+
+## Map of the study area
+
+[![Study-area map showing Acre and southern Amazonas in southwestern Amazonia](docs/images/study-area.png)](https://acre.foxrend.com/map/)
+
+*Study area from Figure 1 in [Pärssinen et al., Nature (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13558069/), as reproduced on the project site, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Select the map to explore the atlas.*
+
+Acre is a state in southwestern Brazil bordering Peru and Bolivia. Many documented enclosures lie in eastern Acre, particularly near the Acre and Iquiri rivers. The atlas also covers southern Amazonas and lets you compare releases of Esri's satellite mosaics. The release date tells you when a mosaic was published. The images within it may have been acquired earlier. [Wikipedia · Acre](https://en.wikipedia.org/wiki/Acre_%28state%29) · [IPHAN · Archaeological heritage of Acre](https://www.gov.br/iphan/pt-br/superintendencias/acre/patrimonio-arqueologico-no-ac)
+
+## The earthworks and their discovery
+
+The geoglyphs are geometric earthworks made by precolonial Indigenous communities. Ditches and low earthen banks form circles, squares and composite enclosures. Straight roads or ditches link some sites. Archaeologists have proposed ceremonial, gathering and residential uses, and the interpretation varies by site. [UNESCO Tentative List](https://whc.unesco.org/en/tentativelists/5999/)
+
+| When | What was documented |
+| --- | --- |
+| **1970s** | Ondemar Dias recorded early examples in Acre during a survey of the Amazon basin. [IPHAN](https://www.gov.br/iphan/pt-br/superintendencias/acre/patrimonio-arqueologico-no-ac) |
+| **2015** | Brazil submitted the Geoglyphs of Acre to the UNESCO World Heritage Tentative List. [UNESCO](https://whc.unesco.org/en/tentativelists/5999/) |
+| **2017** | A study reported over **450 enclosures** across roughly **13,000 km²** in Acre. Its soil and vegetation evidence pointed to long-term forest management around the earthworks. [Watling et al., PNAS](https://pmc.ncbi.nlm.nih.gov/articles/PMC5338430/) |
+| **2023** | A separate project combined a regional model of archaeological site likelihood with imagery review and reported **13 new geoglyphs**. [Walker et al., PeerJ](https://pmc.ncbi.nlm.nih.gov/articles/PMC10069417/) |
+| **2026** | An airborne LiDAR study estimated **24,000–30,000 earthworks** of varied types across a wider area of southwestern Amazonia. The figure is a regional extrapolation from the survey and existing records. [Pärssinen et al., Nature](https://pmc.ncbi.nlm.nih.gov/articles/PMC13558069/) |
+
+![LiDAR terrain models of banks, ditches and roads](docs/images/lidar.png)
+
+*Airborne LiDAR can reveal terrain beneath the forest canopy. Cropped figure from [Pärssinen et al., Nature (2026)](https://pmc.ncbi.nlm.nih.gov/articles/PMC13558069/), via the project site, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).*
 
 ## From satellite image to mask
 
-| Input image | Traced outlines |
-| --- | --- |
-| ![Satellite image with faint geometric traces](docs/images/detection-input.webp) | ![Cyan nested outlines and a magenta partial feature on the same image](docs/images/detection-overlay.webp) |
+| Input image | Traced outlines | Binary PNG mask |
+| --- | --- | --- |
+| ![Satellite image with faint geometric traces](docs/images/detection-input.webp) | ![Cyan nested outlines and a magenta partial feature on the same image](docs/images/detection-overlay.webp) | ![White traces on black in the exported binary mask](docs/images/acre-sample-mask.png) |
 
-The example shows an approximately square enclosure with nested outlines and a partial, angled feature farther down and to the right. The site shows the same [segmentation example](https://acre.foxrend.com/#method).
+The **1077 × 863 px** example shows a nearly square enclosure with nested outlines and a partial, angled feature to the lower right. The original and the overlay come from the [project website's segmentation example](https://acre.foxrend.com/#method). The repository also shows the binary output generated by the desktop detector on the bundled reference image.
+
+## Geoglyph Tracer in use
+
+![Geoglyph Tracer on Windows showing two earthwork outlines over the Acre sample](docs/images/geoglyph-tracer.jpg)
+
+*The Windows editor with its tracing tools, the Acre example and the two detected groups. [Original screenshot on the project site](https://acre.foxrend.com/assets/geoglyph-tracer.jpg).*
 
 ## Run on Windows
 
@@ -33,9 +63,12 @@ The app starts in English. Use **Language** to switch to Russian or Brazilian Po
 
 For the bundled Acre scene, the app matches local image features to the reference and refines the known traces using directional filters. For an unfamiliar image, it looks for long, nearly parallel lines and groups them into candidate contours. Use **Processing → Search the entire image** to run that search on the Acre sample as well.
 
-The editor uses Python, OpenCV, NumPy, SciPy and Tkinter. Roads, field boundaries and vegetation can produce similar signals, so inspect the outlines before using them as archaeological evidence. The mask is a pixel raster for the loaded image.
+The editor uses Python, OpenCV, NumPy, SciPy and Tkinter. In the example, a narrow bright strip stands out after subtracting the local background. Directional filtering helps join weak responses along the same line. A pair of near-parallel traces or a sequence of connected sides provides more context than a single bright strip.
+
+Roads, tire tracks, field boundaries and vegetation can produce similar signals. Check uncertain lines against a different imagery date, terrain data or published site records. The PNG mask uses the pixel coordinates of the input image. To place it in a GIS, use the georeferencing of the original image.
 
 ## Further reading
 
 - [James Q. Jacobs · Amazon geoglyph imagery and archive](https://www.jqjacobs.net/archaeology/geoglyph.html)
-- [Walker et al., PeerJ (2023) · Predicting archaeological site locations with machine learning](https://pmc.ncbi.nlm.nih.gov/articles/PMC10069417/)
+- [Geoglyphs of Acre · Brazil's UNESCO Tentative List submission](https://whc.unesco.org/en/tentativelists/5999/)
+- [History of Acre · Wikipedia](https://en.wikipedia.org/wiki/History_of_Acre)
