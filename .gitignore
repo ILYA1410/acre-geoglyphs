@@ -1,0 +1,7 @@
+/public/
+/downloads/
+/geoglyph/
+__pycache__/
+*.py[cod]
+.venv/
+.env
