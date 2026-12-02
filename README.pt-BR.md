@@ -72,3 +72,7 @@ Estradas, marcas de pneus, limites de terrenos e vegetação podem gerar sinais 
 - [James Q. Jacobs · Imagens e acervo de geoglifos da Amazônia](https://www.jqjacobs.net/archaeology/geoglyph.html)
 - [Geoglifos do Acre · Proposta brasileira na Lista Indicativa da UNESCO](https://whc.unesco.org/en/tentativelists/5999/)
 - [Geoglifo · Wikipédia](https://pt.wikipedia.org/wiki/Geoglifo)
+
+## Licença
+
+Desenvolvimento original por **Ilia Akhmetshin**. Todos os direitos reservados. [Licença e materiais de terceiros](LICENSE).

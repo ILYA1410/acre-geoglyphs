@@ -72,3 +72,7 @@ Roads, tire tracks, field boundaries and vegetation can produce similar signals.
 - [James Q. Jacobs · Amazon geoglyph imagery and archive](https://www.jqjacobs.net/archaeology/geoglyph.html)
 - [Geoglyphs of Acre · Brazil's UNESCO Tentative List submission](https://whc.unesco.org/en/tentativelists/5999/)
 - [History of Acre · Wikipedia](https://en.wikipedia.org/wiki/History_of_Acre)
+
+## License
+
+Original development by **Ilia Akhmetshin**. All rights reserved. [License and third-party materials](LICENSE).

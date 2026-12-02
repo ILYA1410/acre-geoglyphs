@@ -72,3 +72,7 @@ python geoglyph_app/app.py
 - [Джеймс К. Джейкобс · Снимки и архив геоглифов Амазонии](https://www.jqjacobs.net/archaeology/geoglyph.html)
 - [Геоглифы Акри · Заявка Бразилии в предварительный список ЮНЕСКО](https://whc.unesco.org/en/tentativelists/5999/)
 - [История Акри · Англоязычная Википедия](https://en.wikipedia.org/wiki/History_of_Acre)
+
+## Лицензия
+
+Автор оригинальной разработки — **Ilia Akhmetshin**. Все права защищены. [Лицензия и условия для сторонних материалов](LICENSE).
